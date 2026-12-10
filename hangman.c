@@ -15,7 +15,8 @@ int main() {
         "variable",
         "pointer",
         "function",
-        "compiler"
+        "compiler",
+        "vandana"
     };
 
     int totalWords = sizeof(words) / sizeof(words[0]);
