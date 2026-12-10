@@ -6,6 +6,34 @@
 
 #define MAX_LIVES 6
 
+/**
+ * Displays the ASCII hangman figure corresponding to the remaining lives.
+ */
+void draw_hangman(int lives) {
+    int wrong = MAX_LIVES - lives;
+    printf("\n  +---+\n");
+    printf("  |   |\n");
+    printf("  |   %c\n", wrong >= 1 ? 'O' : ' ');
+    if (wrong == 2) {
+        printf("  |   |\n");
+    } else if (wrong == 3) {
+        printf("  |  /|\n");
+    } else if (wrong >= 4) {
+        printf("  |  /|\\\n");
+    } else {
+        printf("  |\n");
+    }
+    if (wrong == 5) {
+        printf("  |  /\n");
+    } else if (wrong >= 6) {
+        printf("  |  / \\\n");
+    } else {
+        printf("  |\n");
+    }
+    printf("  |\n");
+    printf("=========\n");
+}
+
 int main() {
     char words[][20] = {
         "computer",
@@ -39,6 +67,8 @@ int main() {
     printf("=== HANGMAN WORD GUESSING GAME ===\n");
 
     while (lives > 0 && correctCount < wordLen) {
+        draw_hangman(lives);
+
         printf("\nWord: ");
         for (int i = 0; i < wordLen; i++) {
             printf("%c ", display[i]);
@@ -105,6 +135,7 @@ int main() {
     if (correctCount == wordLen) {
         printf("\nCongratulations! You guessed the word: %s\n", secret);
     } else {
+        draw_hangman(0);
         printf("\nGame Over! You ran out of lives. The word was: %s\n", secret);
     }
 
